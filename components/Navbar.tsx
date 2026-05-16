@@ -2,11 +2,13 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Dumbbell, ChevronRight, Zap } from "lucide-react";
+import { Menu, X, Dumbbell, ChevronRight, Zap, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+
+const GYM_WHATSAPP =
+  "https://wa.me/919694907563?text=Hi%20Crazy%20Fitness%2C%20I%27d%20like%20to%20know%20more!";
 
 const navLinks = [
   { label: "Home", href: "#home" },
@@ -22,7 +24,6 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -108,16 +109,17 @@ export default function Navbar() {
               ))}
             </div>
 
-            {/* CTA Buttons */}
+            {/* CTA Buttons — WhatsApp replaces Login */}
             <div className="hidden lg:flex items-center gap-3">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => router.push("/login")}
-                className="border-white/10 text-gray-300 hover:text-white hover:border-white/20"
+              <a
+                href={GYM_WHATSAPP}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] text-sm font-semibold hover:bg-[#25D366]/20 hover:border-[#25D366]/50 transition-all duration-200"
               >
-                Login
-              </Button>
+                <MessageCircle className="w-4 h-4" />
+                WhatsApp
+              </a>
               <Button
                 size="sm"
                 onClick={() => handleNavClick("#contact")}
@@ -164,16 +166,16 @@ export default function Navbar() {
                 </motion.button>
               ))}
               <div className="pt-4 flex flex-col gap-3">
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    setIsMobileOpen(false);
-                    router.push("/login");
-                  }}
-                  className="w-full"
+                <a
+                  href={GYM_WHATSAPP}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsMobileOpen(false)}
+                  className="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-[#25D366] text-black font-bold text-sm hover:bg-[#22c55e] transition-colors"
                 >
-                  Login
-                </Button>
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp Us
+                </a>
                 <Button
                   onClick={() => handleNavClick("#contact")}
                   className="w-full gap-2 font-bold"

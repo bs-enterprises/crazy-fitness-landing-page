@@ -13,8 +13,12 @@ import {
   TrendingUp,
   MapPin,
   Star,
+  MessageCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+const GYM_WHATSAPP =
+  "https://wa.me/919694907563?text=Hi%20Crazy%20Fitness%2C%20I%27d%20like%20to%20get%20a%20free%20trial!";
 import CountUp from "react-countup";
 import { useInView } from "react-intersection-observer";
 
@@ -186,14 +190,18 @@ export default function HeroSection() {
           transition={{ duration: 0.7, delay: 0.9 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
         >
-          <Button
-            size="xl"
-            onClick={() => handleScroll("contact")}
-            className="w-full sm:w-auto gap-3 font-black text-lg shadow-[0_0_40px_rgba(220,38,38,0.4)] hover:shadow-[0_0_60px_rgba(220,38,38,0.6)]"
+          {/* Join Now → WhatsApp directly */}
+          <a
+            href={GYM_WHATSAPP}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 h-16 px-10 rounded-2xl bg-gym-red-600 hover:bg-gym-red-700 text-white font-black text-lg shadow-[0_0_40px_rgba(220,38,38,0.4)] hover:shadow-[0_0_60px_rgba(220,38,38,0.6)] transition-all duration-300 hover:scale-105 active:scale-95"
           >
             <Zap className="w-5 h-5" />
             Join Now — Free Trial
-          </Button>
+          </a>
+
+          {/* Explore Programs → scroll */}
           <Button
             variant="outline"
             size="xl"
@@ -203,14 +211,17 @@ export default function HeroSection() {
             <Play className="w-5 h-5" />
             Explore Programs
           </Button>
-          <Button
-            variant="secondary"
-            size="xl"
-            onClick={() => handleScroll("contact")}
-            className="w-full sm:w-auto gap-3 font-semibold text-lg"
+
+          {/* Contact Gym → WhatsApp directly, original secondary theme */}
+          <a
+            href={GYM_WHATSAPP}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 h-16 px-10 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 hover:border-white/20 text-white font-semibold text-lg transition-all duration-300 hover:scale-105 active:scale-95"
           >
+            <MessageCircle className="w-5 h-5" />
             Contact Gym
-          </Button>
+          </a>
         </motion.div>
 
         {/* Stats cards */}
