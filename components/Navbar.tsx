@@ -66,20 +66,20 @@ export default function Navbar() {
         )}
       >
         <div className="container-custom">
-          <div className="flex items-center justify-between h-20 4xl:h-32">
+          <div className="flex items-center justify-between h-20 4xl:h-24">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group">
               <div className="relative">
-                <div className="w-10 h-10 4xl:w-14 4xl:h-14 rounded-xl bg-gym-red-600 flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(220,38,38,0.5)] transition-all duration-300">
-                  <Dumbbell className="w-5 h-5 4xl:w-7 4xl:h-7 text-white" />
+                <div className="w-10 h-10 4xl:w-12 4xl:h-12 rounded-xl bg-gym-red-600 flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(220,38,38,0.5)] transition-all duration-300">
+                  <Dumbbell className="w-5 h-5 4xl:w-6 4xl:h-6 text-white" />
                 </div>
                 <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-gym-gold-500 animate-pulse" />
               </div>
               <div className="flex flex-col leading-none">
-                <span className="text-xl 4xl:text-4xl font-black text-white tracking-tight">
+                <span className="text-xl 4xl:text-3xl font-black text-white tracking-tight">
                   CRAZY
                 </span>
-                <span className="text-xs 4xl:text-base font-bold text-gym-red-500 tracking-[0.3em] uppercase">
+                <span className="text-xs 4xl:text-sm font-bold text-gym-red-500 tracking-[0.3em] uppercase">
                   FITNESS
                 </span>
               </div>

@@ -119,7 +119,7 @@ export default function HeroSection() {
       {/* Main content */}
       <motion.div
         style={{ opacity }}
-        className="relative z-10 container-custom pt-32 pb-24 lg:pt-48 lg:pb-32 w-full"
+        className="relative z-10 container-custom pt-24 pb-16 lg:pt-28 lg:pb-20 4xl:pt-24 4xl:pb-20 w-full"
       >
         {/* Location pill */}
         <motion.div
@@ -150,7 +150,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
           >
-            <h1 className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl 3xl:text-[10rem] 4xl:text-[13rem] font-black text-white leading-[0.9] tracking-tight mb-4">
+            <h1 className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl 3xl:text-[10rem] 4xl:text-[10rem] font-black text-white leading-[0.9] tracking-tight mb-4">
               TRANSFORM
               <br />
               <span className="bg-gradient-to-r from-gym-red-500 via-gym-orange-500 to-gym-gold-400 bg-clip-text text-transparent">
@@ -164,7 +164,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
           >
-            <h2 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 3xl:text-[9rem] 4xl:text-[12rem] font-black text-white/90 leading-[0.9] tracking-tight">
+            <h2 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 3xl:text-[9rem] 4xl:text-[9rem] font-black text-white/90 leading-[0.9] tracking-tight">
               UNLOCK YOUR
               <br />
               <span className="text-white">POWER.</span>
