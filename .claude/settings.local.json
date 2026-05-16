@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npx next *)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3002/)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3002/login)",
+      "Bash(curl -sL \"https://maps.app.goo.gl/FkjsPNRmsssUK2Go6\" -A \"Mozilla/5.0\")",
+      "Bash(curl -sL \"https://maps.app.goo.gl/FkjsPNRmsssUK2Go6\" -A \"Mozilla/5.0 \\(Macintosh; Intel Mac OS X 10_15_7\\)\")",
+      "Bash(grep -oE '\"[^\"]{0,20}\\(phone|Phone|tel|address|rating|review|hour\\)[^\"]{0,60}\"')",
+      "Bash(curl -sI \"https://maps.app.goo.gl/FkjsPNRmsssUK2Go6\")",
+      "WebFetch(domain:www.google.com)",
+      "WebFetch(domain:www.justdial.com)",
+      "WebFetch(domain:www.sulekha.com)",
+      "WebFetch(domain:www.facebook.com)",
+      "Bash(python3)",
+      "Bash(python3 /tmp/parse_maps.py)",
+      "Bash(cat)",
+      "Bash(python3 /tmp/parse_maps2.py)",
+      "WebFetch(domain:maps.googleapis.com)",
+      "WebFetch(domain:www.indiamart.com)",
+      "WebFetch(domain:www.gymmembershipfees.com)",
+      "WebFetch(domain:www.gymterest.com)",
+      "WebFetch(domain:www.fitpass.co.in)",
+      "Bash(curl -sL 'https://www.google.com/maps/search/?api=1&query=Crazy+fitness+gym&query_place_id=0x3bcb93003ace566b:0x514ff2a5c28b484' -A 'Mozilla/5.0 \\(iPhone; CPU iPhone OS 17_0 like Mac OS X\\) AppleWebKit/605.1.15' -H 'Accept: text/html,application/xhtml+xml')",
+      "Bash(python3 -)",
+      "WebFetch(domain:www.cult.fit)",
+      "Bash(curl -s \"https://maps.googleapis.com/maps/api/geocode/json?place_id=ChIJZlauzgCzy2sRhEiLwqXyT1E\")",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(json.dumps\\(d, indent=2\\)\\)\")",
+      "Bash(curl -s \"https://maps.googleapis.com/maps/api/place/textsearch/json?query=Crazy+fitness+gym+Kondapur+Hyderabad&location=17.4611,78.3532&radius=500\")",
+      "WebFetch(domain:www.youtube.com)",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git rm *)"
+    ]
+  }
+}
