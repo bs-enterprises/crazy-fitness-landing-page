@@ -16,6 +16,7 @@ import {
   Wifi,
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 const features = [
   {
@@ -135,7 +136,7 @@ export default function AboutSection() {
         </motion.div>
 
         {/* Main grid */}
-        <div className="grid lg:grid-cols-2 gap-12 items-center mb-20">
+        <div className="grid lg:grid-cols-2 gap-12 xl:gap-20 4xl:gap-32 items-center mb-20 4xl:mb-32">
           {/* Image collage — 4 specific gym zone photos */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -143,9 +144,16 @@ export default function AboutSection() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="relative"
           >
-            <div className="grid grid-cols-2 gap-3">
-              {gymImages.map((img, i) => (
-                <div key={img.alt} className={`relative rounded-2xl overflow-hidden group ${i === 0 ? "row-span-1" : ""}`} style={{ height: i % 2 === 0 ? "220px" : "180px", marginTop: i === 1 || i === 3 ? "32px" : "0" }}>
+            <div className="grid grid-cols-2 gap-3 lg:gap-5 4xl:gap-8">
+                {gymImages.map((img, i) => (
+                  <div 
+                    key={img.alt} 
+                    className={cn(
+                      "relative rounded-2xl overflow-hidden group",
+                      i % 2 === 0 ? "h-[240px] 4xl:h-[350px]" : "h-[200px] 4xl:h-[300px]",
+                      (i === 1 || i === 3) && "mt-8 4xl:mt-12"
+                    )}
+                  >
                   <Image
                     src={img.src}
                     alt={img.alt}
@@ -168,15 +176,15 @@ export default function AboutSection() {
             <motion.div
               animate={{ y: [0, -8, 0] }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute -bottom-5 -right-3 glass-card p-4 rounded-2xl border border-gym-red-600/30 shadow-[0_0_30px_rgba(220,38,38,0.15)] bg-[#111]"
+              className="absolute -bottom-5 -right-3 glass-card p-4 4xl:p-8 rounded-2xl border border-gym-red-600/30 shadow-[0_0_30px_rgba(220,38,38,0.15)] bg-[#111]"
             >
-              <div className="flex items-center gap-3">
-                <div className="w-11 h-11 bg-gym-red-600 rounded-xl flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(220,38,38,0.4)]">
-                  <Heart className="w-5 h-5 text-white fill-white" />
+              <div className="flex items-center gap-3 4xl:gap-5">
+                <div className="w-11 h-11 4xl:w-16 4xl:h-16 bg-gym-red-600 rounded-xl flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(220,38,38,0.4)]">
+                  <Heart className="w-5 h-5 4xl:w-8 4xl:h-8 text-white fill-white" />
                 </div>
                 <div>
-                  <div className="text-2xl font-black text-white leading-none">7+</div>
-                  <div className="text-xs text-gray-400 mt-0.5">Years of Excellence</div>
+                  <div className="text-2xl 4xl:text-4xl font-black text-white leading-none">7+</div>
+                  <div className="text-xs 4xl:text-base text-gray-400 mt-0.5">Years of Excellence</div>
                 </div>
               </div>
             </motion.div>
@@ -185,12 +193,12 @@ export default function AboutSection() {
             <motion.div
               animate={{ y: [0, -6, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
-              className="absolute -top-3 -left-3 glass-card px-3 py-2 rounded-xl border border-gym-gold-500/25 shadow-[0_0_20px_rgba(245,158,11,0.1)] bg-[#111] flex items-center gap-2"
+              className="absolute -top-3 -left-3 glass-card px-3 py-2 4xl:px-5 4xl:py-3 rounded-xl border border-gym-gold-500/25 shadow-[0_0_20px_rgba(245,158,11,0.1)] bg-[#111] flex items-center gap-2 4xl:gap-4"
             >
-              <span className="text-gym-gold-400 text-sm font-black">⭐ 5.0</span>
+              <span className="text-gym-gold-400 text-sm 4xl:text-xl font-black">⭐ 5.0</span>
               <div>
-                <div className="text-white text-xs font-semibold leading-none">Google Rated</div>
-                <div className="text-gray-500 text-[10px]">800+ Reviews</div>
+                <div className="text-white text-xs 4xl:text-base font-semibold leading-none">Google Rated</div>
+                <div className="text-gray-500 text-[10px] 4xl:text-xs">800+ Reviews</div>
               </div>
             </motion.div>
           </motion.div>
@@ -250,7 +258,7 @@ export default function AboutSection() {
         </div>
 
         {/* Feature cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-3 gap-5 3xl:gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-8 4xl:gap-12">
           {features.map((f, i) => {
             const Icon = f.icon;
             return (
@@ -260,15 +268,15 @@ export default function AboutSection() {
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.6, delay: 0.6 + i * 0.1 }}
                 whileHover={{ y: -4, scale: 1.01 }}
-                className="glass-card p-6 rounded-2xl group cursor-pointer transition-all duration-300 hover:border-gym-red-600/20"
+                className="glass-card p-6 4xl:p-10 rounded-2xl group cursor-pointer transition-all duration-300 hover:border-gym-red-600/20"
               >
                 <div
-                  className={`w-12 h-12 rounded-xl ${f.bg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}
+                  className={`w-12 h-12 4xl:w-20 4xl:h-20 rounded-xl ${f.bg} flex items-center justify-center mb-4 4xl:mb-8 group-hover:scale-110 transition-transform duration-300`}
                 >
-                  <Icon className={`w-6 h-6 ${f.color}`} />
+                  <Icon className={`w-6 h-6 4xl:w-10 4xl:h-10 ${f.color}`} />
                 </div>
-                <h3 className="text-white font-bold text-lg mb-2">{f.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed">{f.description}</p>
+                <h3 className="text-white font-bold text-lg 4xl:text-2xl mb-2 4xl:mb-4">{f.title}</h3>
+                <p className="text-gray-500 text-sm 4xl:text-lg leading-relaxed">{f.description}</p>
               </motion.div>
             );
           })}

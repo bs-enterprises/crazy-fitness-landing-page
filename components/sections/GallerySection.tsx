@@ -164,9 +164,9 @@ export default function GallerySection() {
           </h2>
 
           {/* Location tag */}
-          <div className="flex items-center justify-center gap-2 mb-6">
-            <MapPin className="w-4 h-4 text-gym-red-500" />
-            <span className="text-gray-400 text-sm">
+          <div className="flex items-center justify-center gap-2 4xl:gap-4 mb-6">
+            <MapPin className="w-4 h-4 4xl:w-6 4xl:h-6 text-gym-red-500" />
+            <span className="text-gray-400 text-sm 4xl:text-xl">
               Block A, 126A, Kondapur, Sri Ram Nagar, Gachibowli, Hyderabad 500084
             </span>
           </div>
@@ -177,12 +177,12 @@ export default function GallerySection() {
           </p>
 
           {/* Category filter */}
-          <div className="flex flex-wrap items-center justify-center gap-2">
+          <div className="flex flex-wrap items-center justify-center gap-2 4xl:gap-4">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 ${
+                className={`px-4 py-2 4xl:px-8 4xl:py-4 rounded-full text-sm 4xl:text-xl font-medium transition-all duration-200 ${
                   selectedCategory === cat
                     ? "bg-gym-red-600 text-white shadow-[0_0_15px_rgba(220,38,38,0.3)]"
                     : "bg-white/[0.04] text-gray-400 border border-white/[0.08] hover:text-white hover:border-white/20"
@@ -195,7 +195,7 @@ export default function GallerySection() {
         </motion.div>
 
         {/* Masonry Gallery */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 3xl:columns-4 4xl:columns-5 gap-4 3xl:gap-5">
+        <div className="columns-1 sm:columns-2 lg:columns-3 3xl:columns-4 4xl:columns-5 gap-4 lg:gap-6 4xl:gap-10">
           {filtered.map((image, index) => (
             <motion.div
               key={image.id}
@@ -207,7 +207,7 @@ export default function GallerySection() {
             >
               <div
                 className={`relative overflow-hidden rounded-2xl ${
-                  image.tall ? "h-80 sm:h-96" : "h-52 sm:h-64"
+                  image.tall ? "h-80 sm:h-96 3xl:h-[32rem] 4xl:h-[40rem]" : "h-52 sm:h-64 3xl:h-80 4xl:h-96"
                 }`}
               >
                 <Image
@@ -246,7 +246,7 @@ export default function GallerySection() {
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.8 }}
-          className="text-center text-gray-600 text-sm mt-10"
+          className="text-center text-gray-600 text-sm 4xl:text-xl mt-10 4xl:mt-20"
         >
           Follow us on{" "}
           <a href="#" className="text-gym-red-400 hover:text-gym-red-300">

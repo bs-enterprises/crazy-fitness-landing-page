@@ -135,7 +135,7 @@ export default function ContactSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.2 }}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 3xl:gap-5 mb-12"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 4xl:gap-10 mb-12"
         >
           {contactCards.map((card, i) => {
             const Icon = card.icon;
@@ -149,17 +149,17 @@ export default function ContactSection() {
                 animate={inView ? { opacity: 1, y: 0 } : {}}
                 transition={{ delay: 0.3 + i * 0.1 }}
                 whileHover={{ y: -4, scale: 1.02 }}
-                className={`glass-card border ${card.border} rounded-2xl p-5 flex flex-col gap-3 group transition-all duration-300`}
+                className={`glass-card border ${card.border} rounded-2xl p-5 4xl:p-10 flex flex-col gap-3 4xl:gap-6 group transition-all duration-300`}
               >
                 <div
-                  className={`w-11 h-11 rounded-xl ${card.bg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300`}
+                  className={`w-11 h-11 4xl:w-16 4xl:h-16 rounded-xl ${card.bg} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform duration-300`}
                 >
-                  <Icon className={`w-5 h-5 ${card.color}`} />
+                  <Icon className={`w-5 h-5 4xl:w-8 4xl:h-8 ${card.color}`} />
                 </div>
                 <div>
-                  <div className="text-gray-500 text-xs mb-0.5">{card.title}</div>
-                  <div className="text-white font-semibold text-sm">{card.value}</div>
-                  <div className="text-gray-600 text-xs mt-0.5">{card.sub}</div>
+                  <div className="text-gray-500 text-xs 4xl:text-lg mb-0.5 4xl:mb-2">{card.title}</div>
+                  <div className="text-white font-semibold text-sm 4xl:text-2xl">{card.value}</div>
+                  <div className="text-gray-600 text-xs 4xl:text-lg mt-0.5 4xl:mt-2">{card.sub}</div>
                 </div>
                 <ChevronRight
                   className={`w-4 h-4 ${card.color} mt-auto self-end opacity-0 group-hover:opacity-100 transition-opacity`}
@@ -174,7 +174,7 @@ export default function ContactSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, delay: 0.3 }}
-          className="grid lg:grid-cols-2 gap-6"
+          className="grid lg:grid-cols-2 gap-6 lg:gap-10 4xl:gap-16"
         >
           {/* Google Maps Embed */}
           <div className="rounded-2xl overflow-hidden border border-white/[0.08] h-80 lg:h-full min-h-[320px]">
@@ -193,14 +193,14 @@ export default function ContactSection() {
           {/* Info column */}
           <div className="space-y-4">
             {/* Address */}
-            <div className="glass-card rounded-2xl p-5 border border-white/[0.08]">
-              <div className="flex items-start gap-3">
-                <div className="w-10 h-10 bg-gym-red-600/15 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
-                  <MapPin className="w-5 h-5 text-gym-red-400" />
+            <div className="glass-card rounded-2xl p-5 4xl:p-10 border border-white/[0.08]">
+              <div className="flex items-start gap-3 4xl:gap-6">
+                <div className="w-10 h-10 4xl:w-16 4xl:h-16 bg-gym-red-600/15 rounded-xl flex items-center justify-center shrink-0 mt-0.5">
+                  <MapPin className="w-5 h-5 4xl:w-8 4xl:h-8 text-gym-red-400" />
                 </div>
                 <div className="flex-1">
-                  <h4 className="text-white font-bold text-sm mb-1">Crazy Fitness Gym</h4>
-                  <p className="text-gray-400 text-sm leading-relaxed">
+                  <h4 className="text-white font-bold text-sm 4xl:text-2xl mb-1 4xl:mb-3">Crazy Fitness Gym</h4>
+                  <p className="text-gray-400 text-sm 4xl:text-xl leading-relaxed">
                     {GYM_ADDRESS_LINE1}
                     <br />
                     {GYM_ADDRESS_LINE2}
@@ -213,26 +213,26 @@ export default function ContactSection() {
                 href={GYM_MAPS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 mt-4 w-full py-3 rounded-xl border border-gym-red-600/30 text-gym-red-400 hover:bg-gym-red-600/10 transition-all text-sm font-semibold"
+                className="flex items-center justify-center gap-2 mt-4 4xl:mt-8 w-full py-3 4xl:py-6 rounded-xl border border-gym-red-600/30 text-gym-red-400 hover:bg-gym-red-600/10 transition-all text-sm 4xl:text-xl font-semibold"
               >
-                <Navigation className="w-4 h-4" />
+                <Navigation className="w-4 h-4 4xl:w-6 4xl:h-6" />
                 Get Directions on Google Maps
               </a>
             </div>
 
             {/* Working hours */}
-            <div className="glass-card rounded-2xl p-5 border border-white/[0.08]">
-              <div className="flex items-center gap-2 mb-4">
-                <Clock className="w-4 h-4 text-gym-red-500" />
-                <h4 className="text-white font-bold">Working Hours</h4>
-                <div className="ml-auto flex items-center gap-1.5">
-                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                  <span className="text-green-400 text-xs font-medium">Open Now</span>
+            <div className="glass-card rounded-2xl p-5 4xl:p-10 border border-white/[0.08]">
+              <div className="flex items-center gap-2 4xl:gap-4 mb-4 4xl:mb-8">
+                <Clock className="w-4 h-4 4xl:w-6 4xl:h-6 text-gym-red-500" />
+                <h4 className="text-white font-bold 4xl:text-2xl">Working Hours</h4>
+                <div className="ml-auto flex items-center gap-1.5 4xl:gap-3">
+                  <div className="w-2 h-2 4xl:w-3 4xl:h-3 bg-green-500 rounded-full animate-pulse" />
+                  <span className="text-green-400 text-xs 4xl:text-lg font-medium">Open Now</span>
                 </div>
               </div>
-              <div className="space-y-3">
+              <div className="space-y-3 4xl:space-y-6">
                 {workingHours.map((wh) => (
-                  <div key={wh.days} className="flex items-center justify-between text-sm">
+                  <div key={wh.days} className="flex items-center justify-between text-sm 4xl:text-xl">
                     <span className={wh.isToday ? "text-white font-semibold" : "text-gray-400"}>
                       {wh.days}
                     </span>
@@ -245,9 +245,9 @@ export default function ContactSection() {
             </div>
 
             {/* Social */}
-            <div className="glass-card rounded-2xl p-5 border border-white/[0.08]">
-              <h4 className="text-white font-bold mb-4">Follow @crazyfitnessgym</h4>
-              <div className="grid grid-cols-3 gap-3">
+            <div className="glass-card rounded-2xl p-5 4xl:p-10 border border-white/[0.08]">
+              <h4 className="text-white font-bold 4xl:text-2xl mb-4 4xl:mb-8">Follow @crazyfitnessgym</h4>
+              <div className="grid grid-cols-3 gap-3 4xl:gap-6">
                 {[
                   { Icon: Instagram, label: "Instagram", color: "hover:text-pink-400 hover:border-pink-400/30", href: "#" },
                   { Icon: Facebook,  label: "Facebook",  color: "hover:text-blue-400 hover:border-blue-400/30", href: "#" },
@@ -256,10 +256,10 @@ export default function ContactSection() {
                   <a
                     key={label}
                     href={href}
-                    className={`flex flex-col items-center gap-2 p-3 rounded-xl border border-white/[0.08] text-gray-500 transition-all duration-200 ${color}`}
+                    className={`flex flex-col items-center gap-2 4xl:gap-4 p-3 4xl:p-8 rounded-xl border border-white/[0.08] text-gray-500 transition-all duration-200 ${color}`}
                   >
-                    <Icon className="w-5 h-5" />
-                    <span className="text-xs">{label}</span>
+                    <Icon className="w-5 h-5 4xl:w-8 4xl:h-8" />
+                    <span className="text-xs 4xl:text-lg">{label}</span>
                   </a>
                 ))}
               </div>
@@ -270,11 +270,11 @@ export default function ContactSection() {
               href={`https://wa.me/${GYM_PHONE_RAW}?text=Hi%20Crazy%20Fitness%2C%20I%20would%20like%20to%20know%20more%20about%20your%20gym%20and%20get%20a%20free%20trial!`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-3 w-full py-4 rounded-xl bg-green-500 hover:bg-green-400 text-black font-bold transition-all duration-200 hover:shadow-[0_0_30px_rgba(34,197,94,0.3)]"
+              className="flex items-center justify-center gap-3 w-full py-4 4xl:py-10 rounded-xl bg-green-500 hover:bg-green-400 text-black font-bold text-base 4xl:text-3xl transition-all duration-200 hover:shadow-[0_0_30px_rgba(34,197,94,0.3)]"
             >
-              <MessageCircle className="w-5 h-5" />
+              <MessageCircle className="w-5 h-5 4xl:w-8 4xl:h-8" />
               WhatsApp {GYM_PHONE} for Free Trial
-              <Zap className="w-4 h-4" />
+              <Zap className="w-4 h-4 4xl:w-6 4xl:h-6" />
             </a>
           </div>
         </motion.div>

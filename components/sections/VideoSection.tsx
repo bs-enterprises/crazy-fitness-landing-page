@@ -274,7 +274,7 @@ export default function VideoSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4 4xl:grid-cols-4 gap-5 3xl:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-4 gap-6 lg:gap-8 4xl:gap-12">
           {videos.map((video, i) => (
             <VideoCard key={video.id} video={video} index={i} inView={inView} />
           ))}

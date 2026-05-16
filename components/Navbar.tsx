@@ -66,20 +66,20 @@ export default function Navbar() {
         )}
       >
         <div className="container-custom">
-          <div className="flex items-center justify-between h-20">
+          <div className="flex items-center justify-between h-20 4xl:h-32">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-3 group">
               <div className="relative">
-                <div className="w-10 h-10 rounded-xl bg-gym-red-600 flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(220,38,38,0.5)] transition-all duration-300">
-                  <Dumbbell className="w-5 h-5 text-white" />
+                <div className="w-10 h-10 4xl:w-14 4xl:h-14 rounded-xl bg-gym-red-600 flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(220,38,38,0.5)] transition-all duration-300">
+                  <Dumbbell className="w-5 h-5 4xl:w-7 4xl:h-7 text-white" />
                 </div>
                 <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-gym-gold-500 animate-pulse" />
               </div>
               <div className="flex flex-col leading-none">
-                <span className="text-xl font-black text-white tracking-tight">
+                <span className="text-xl 4xl:text-4xl font-black text-white tracking-tight">
                   CRAZY
                 </span>
-                <span className="text-xs font-bold text-gym-red-500 tracking-[0.3em] uppercase">
+                <span className="text-xs 4xl:text-base font-bold text-gym-red-500 tracking-[0.3em] uppercase">
                   FITNESS
                 </span>
               </div>
@@ -92,7 +92,7 @@ export default function Navbar() {
                   key={link.href}
                   onClick={() => handleNavClick(link.href)}
                   className={cn(
-                    "relative px-4 py-2 text-sm font-medium transition-all duration-200 rounded-lg",
+                    "relative px-4 py-2 4xl:px-8 4xl:py-4 text-sm 4xl:text-xl font-medium transition-all duration-200 rounded-lg",
                     activeSection === link.href.replace("#", "")
                       ? "text-gym-red-400"
                       : "text-gray-400 hover:text-white"
@@ -115,17 +115,17 @@ export default function Navbar() {
                 href={GYM_WHATSAPP}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] text-sm font-semibold hover:bg-[#25D366]/20 hover:border-[#25D366]/50 transition-all duration-200"
+                className="flex items-center gap-2 px-4 py-2 4xl:px-8 4xl:py-4 rounded-xl bg-[#25D366]/10 border border-[#25D366]/30 text-[#25D366] text-sm 4xl:text-xl font-semibold hover:bg-[#25D366]/20 hover:border-[#25D366]/50 transition-all duration-200"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 4xl:w-6 4xl:h-6" />
                 WhatsApp
               </a>
               <Button
                 size="sm"
                 onClick={() => handleNavClick("#contact")}
-                className="gap-2 font-bold"
+                className="gap-2 font-bold 4xl:text-xl 4xl:h-16 4xl:px-10"
               >
-                <Zap className="w-4 h-4" />
+                <Zap className="w-4 h-4 4xl:w-6 4xl:h-6" />
                 Join Now
               </Button>
             </div>

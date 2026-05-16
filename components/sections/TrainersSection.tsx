@@ -118,7 +118,7 @@ export default function TrainersSection() {
         </motion.div>
 
         {/* Trainers grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 3xl:grid-cols-4 gap-5 3xl:gap-7">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8 4xl:gap-12">
           {trainers.map((trainer, i) => (
             <motion.div
               key={trainer.id}
@@ -132,7 +132,7 @@ export default function TrainersSection() {
                 className={`relative rounded-2xl overflow-hidden border ${trainer.accent} bg-gradient-to-b ${trainer.color} to-[#1A1A1A] transition-all duration-400`}
               >
                 {/* Image */}
-                <div className="relative h-72 overflow-hidden">
+                <div className="relative h-72 4xl:h-96 overflow-hidden">
                   <Image
                     src={trainer.image}
                     alt={trainer.name}
@@ -159,13 +159,13 @@ export default function TrainersSection() {
                 </div>
 
                 {/* Content */}
-                <div className="p-5">
-                  <div className="mb-3">
-                    <h3 className="text-white font-black text-lg leading-tight">{trainer.name}</h3>
-                    <p className="text-gym-red-400 text-sm font-semibold">{trainer.title}</p>
+                <div className="p-5 4xl:p-10">
+                  <div className="mb-3 4xl:mb-6">
+                    <h3 className="text-white font-black text-lg 4xl:text-3xl leading-tight">{trainer.name}</h3>
+                    <p className="text-gym-red-400 text-sm 4xl:text-xl font-semibold">{trainer.title}</p>
                   </div>
 
-                  <p className="text-gray-500 text-xs leading-relaxed mb-4">{trainer.bio}</p>
+                  <p className="text-gray-500 text-xs 4xl:text-lg leading-relaxed mb-4 4xl:mb-8">{trainer.bio}</p>
 
                   {/* Specialties */}
                   <div className="flex flex-wrap gap-1.5 mb-4">

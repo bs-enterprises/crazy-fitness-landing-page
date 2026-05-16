@@ -159,7 +159,7 @@ export default function MembershipSection() {
         </motion.div>
 
         {/* Plans grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 3xl:grid-cols-5 gap-4 3xl:gap-5 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 lg:gap-6 4xl:gap-10 items-start">
           {plans.map((plan, i) => {
             const Icon = plan.icon;
             return (
@@ -180,7 +180,7 @@ export default function MembershipSection() {
                   <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gym-red-600 via-gym-orange-500 to-gym-red-600" />
                 )}
 
-                <div className="p-5">
+                <div className="p-5 lg:p-6 4xl:p-12">
                   {/* Plan header — stacked to avoid overflow in narrow columns */}
                   <div className="mb-4">
                     {/* Badge + savings on same row, wraps if needed */}
@@ -195,50 +195,50 @@ export default function MembershipSection() {
                                 ? "gold"
                                 : "secondary"
                             }
-                            className="text-[11px] whitespace-nowrap"
+                            className="text-[11px] 4xl:text-sm whitespace-nowrap px-2 py-0.5 4xl:px-4 4xl:py-1.5"
                           >
-                            {Icon && <Icon className="w-3 h-3 mr-1 shrink-0" />}
+                            {Icon && <Icon className="w-3 h-3 4xl:w-4 4xl:h-4 mr-1 shrink-0" />}
                             {plan.badge}
                           </Badge>
                         )}
                         {plan.savings && (
-                          <span className="text-[11px] text-green-400 bg-green-500/10 border border-green-500/20 rounded-lg px-2 py-0.5 whitespace-nowrap">
+                          <span className="text-[11px] 4xl:text-sm text-green-400 bg-green-500/10 border border-green-500/20 rounded-lg px-2 py-0.5 4xl:px-4 4xl:py-1.5 whitespace-nowrap">
                             {plan.savings}
                           </span>
                         )}
                       </div>
                     )}
-                    <h3 className="text-white font-black text-lg leading-tight">{plan.name}</h3>
+                    <h3 className="text-white font-black text-lg 4xl:text-3xl leading-tight">{plan.name}</h3>
                   </div>
 
                   {/* Price */}
-                  <div className="mb-3">
+                  <div className="mb-3 4xl:mb-6">
                     <div className="flex items-end gap-0.5">
-                      <span className="text-gray-500 text-base font-semibold">₹</span>
-                      <span className="text-3xl font-black text-white leading-none">
+                      <span className="text-gray-500 text-base 4xl:text-2xl font-semibold">₹</span>
+                      <span className="text-3xl 4xl:text-6xl font-black text-white leading-none">
                         {plan.price.toLocaleString("en-IN")}
                       </span>
                     </div>
-                    <span className="text-gray-500 text-xs">{plan.period}</span>
+                    <span className="text-gray-500 text-xs 4xl:text-lg">{plan.period}</span>
                   </div>
 
-                  <p className="text-gray-500 text-xs mb-4 leading-relaxed">{plan.description}</p>
+                  <p className="text-gray-500 text-xs 4xl:text-lg mb-4 4xl:mb-8 leading-relaxed">{plan.description}</p>
 
                   {/* CTA */}
                   <Button
                     onClick={handleJoin}
                     variant={plan.highlighted ? "default" : plan.id === "yearly" ? "gold" : "outline"}
-                    className="w-full mb-6 gap-2 font-bold"
+                    className="w-full mb-6 4xl:mb-10 gap-2 font-bold 4xl:text-xl 4xl:h-16"
                     size="sm"
                   >
-                    Get Started <ArrowRight className="w-3.5 h-3.5" />
+                    Get Started <ArrowRight className="w-3.5 h-3.5 4xl:w-5 4xl:h-5" />
                   </Button>
 
                   {/* Features */}
-                  <div className="space-y-2.5">
+                  <div className="space-y-2.5 4xl:space-y-5">
                     {plan.features.map((feature) => (
-                      <div key={feature} className="flex items-start gap-2.5 text-sm">
-                        <Check className="w-4 h-4 text-gym-red-500 shrink-0 mt-0.5" />
+                      <div key={feature} className="flex items-start gap-2.5 4xl:gap-4 text-sm 4xl:text-xl">
+                        <Check className="w-4 h-4 4xl:w-6 4xl:h-6 text-gym-red-500 shrink-0 mt-0.5" />
                         <span className="text-gray-300 leading-tight">{feature}</span>
                       </div>
                     ))}

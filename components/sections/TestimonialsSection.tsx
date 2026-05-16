@@ -173,7 +173,11 @@ function StarRating({ rating, size = "sm" }: { rating: number; size?: "sm" | "md
 }
 
 function InitialAvatar({ initials, color, size = "md" }: { initials: string; color: string; size?: "sm" | "md" | "lg" }) {
-  const sizeMap = { sm: "w-8 h-8 text-xs", md: "w-11 h-11 text-sm", lg: "w-14 h-14 text-base" };
+  const sizeMap = { 
+    sm: "w-8 h-8 4xl:w-12 4xl:h-12 text-xs 4xl:text-lg", 
+    md: "w-11 h-11 4xl:w-16 4xl:h-16 text-sm 4xl:text-xl", 
+    lg: "w-14 h-14 4xl:w-20 4xl:h-20 text-base 4xl:text-2xl" 
+  };
   return (
     <div className={`${sizeMap[size]} ${color} rounded-full flex items-center justify-center font-black text-white shrink-0`}>
       {initials}
@@ -188,14 +192,14 @@ function GoogleReviewCard({ review }: { review: (typeof googleReviews)[0] }) {
   const displayText = !expanded && isLong ? review.text.slice(0, 140) + "…" : review.text;
 
   return (
-    <div className="glass-card border border-white/[0.07] rounded-2xl p-5 h-full flex flex-col hover:border-gym-gold-500/20 transition-colors duration-300">
+    <div className="glass-card border border-white/[0.07] rounded-2xl p-5 4xl:p-10 h-full flex flex-col hover:border-gym-gold-500/20 transition-colors duration-300">
       {/* Header */}
       <div className="flex items-start justify-between mb-3">
         <div className="flex items-center gap-2.5">
           <InitialAvatar initials={review.initials} color={review.color} size="sm" />
           <div>
-            <div className="text-white font-bold text-sm leading-none mb-0.5">{review.name}</div>
-            <div className="text-gray-600 text-xs">{review.time}</div>
+            <div className="text-white font-bold text-sm 4xl:text-xl leading-none mb-0.5">{review.name}</div>
+            <div className="text-gray-600 text-xs 4xl:text-lg">{review.time}</div>
           </div>
         </div>
         {/* Google G logo */}
@@ -213,7 +217,7 @@ function GoogleReviewCard({ review }: { review: (typeof googleReviews)[0] }) {
       <StarRating rating={review.rating} size="sm" />
 
       {/* Review text */}
-      <p className="text-gray-400 text-sm leading-relaxed mt-2.5 flex-1">
+      <p className="text-gray-400 text-sm 4xl:text-lg leading-relaxed mt-2.5 4xl:mt-5 flex-1">
         {displayText}
         {isLong && (
           <button
@@ -237,17 +241,17 @@ function GoogleReviewCard({ review }: { review: (typeof googleReviews)[0] }) {
 // ─── Member Story Card (Carousel) ───────────────────────────────────────────────
 function StoryCard({ story }: { story: (typeof memberStories)[0] }) {
   return (
-    <div className="glass-card rounded-2xl p-6 h-full flex flex-col border border-white/[0.06] hover:border-gym-red-600/20 transition-colors duration-300">
-      <Quote className="w-8 h-8 text-gym-red-600/40 mb-4 shrink-0" />
+    <div className="glass-card rounded-2xl p-6 4xl:p-12 h-full flex flex-col border border-white/[0.06] hover:border-gym-red-600/20 transition-colors duration-300">
+      <Quote className="w-8 h-8 4xl:w-12 4xl:h-12 text-gym-red-600/40 mb-4 4xl:mb-8 shrink-0" />
 
-      <p className="text-gray-300 text-sm leading-relaxed flex-1 mb-5">
+      <p className="text-gray-300 text-sm 4xl:text-xl leading-relaxed flex-1 mb-5 4xl:mb-10">
         &ldquo;{story.text}&rdquo;
       </p>
 
       {/* Transformation pill */}
-      <div className="bg-gym-red-600/10 border border-gym-red-600/20 rounded-xl px-4 py-3 mb-5">
-        <div className="text-gym-red-400 font-black text-lg leading-none">{story.transformation}</div>
-        <div className="text-gray-500 text-xs mt-0.5">
+      <div className="bg-gym-red-600/10 border border-gym-red-600/20 rounded-xl px-4 py-3 4xl:px-8 4xl:py-6 mb-5 4xl:mb-10">
+        <div className="text-gym-red-400 font-black text-lg 4xl:text-3xl leading-none">{story.transformation}</div>
+        <div className="text-gray-500 text-xs 4xl:text-lg mt-0.5 4xl:mt-2">
           {story.program} · {story.duration}
         </div>
       </div>
@@ -257,8 +261,8 @@ function StoryCard({ story }: { story: (typeof memberStories)[0] }) {
         <div className="flex items-center gap-3">
           <InitialAvatar initials={story.initials} color={story.color} size="sm" />
           <div>
-            <div className="text-white font-bold text-sm">{story.name}</div>
-            <div className="text-gray-600 text-xs">{story.role}</div>
+            <div className="text-white font-bold text-sm 4xl:text-xl">{story.name}</div>
+            <div className="text-gray-600 text-xs 4xl:text-lg">{story.role}</div>
           </div>
         </div>
         <StarRating rating={story.rating} size="sm" />
@@ -318,7 +322,7 @@ export default function TestimonialsSection() {
           transition={{ delay: 0.2 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
         >
-          <div className="glass-card px-7 py-4 rounded-2xl flex items-center gap-5 border border-gym-gold-500/20">
+          <div className="glass-card px-7 py-4 4xl:px-12 4xl:py-8 rounded-2xl flex items-center gap-5 4xl:gap-10 border border-gym-gold-500/20">
             {/* Google logo */}
             <div className="flex items-center gap-2">
               <svg viewBox="0 0 48 48" className="w-8 h-8">
@@ -327,9 +331,9 @@ export default function TestimonialsSection() {
                 <path fill="#fbbc05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/>
                 <path fill="#ea4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/>
               </svg>
-              <div>
-                <div className="text-white font-black text-3xl leading-none">5.0</div>
-                <div className="text-gray-500 text-xs">Google Rating</div>
+              <div className="flex flex-col">
+                <div className="text-white font-black text-3xl 4xl:text-5xl leading-none">5.0</div>
+                <div className="text-gray-500 text-xs 4xl:text-lg">Google Rating</div>
               </div>
             </div>
             <div className="w-[1px] h-10 bg-white/10" />
@@ -368,7 +372,7 @@ export default function TestimonialsSection() {
             <div className="h-[1px] flex-1 bg-white/[0.06]" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 3xl:grid-cols-4 gap-4 3xl:gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 4xl:gap-10">
             {googleReviews.map((review, i) => (
               <motion.div
                 key={review.id}
@@ -401,7 +405,7 @@ export default function TestimonialsSection() {
               {memberStories.map((story) => (
                 <div
                   key={story.id}
-                  className="flex-[0_0_100%] sm:flex-[0_0_calc(50%-10px)] lg:flex-[0_0_calc(33.333%-14px)] min-w-0 pl-5"
+                  className="flex-[0_0_100%] sm:flex-[0_0_calc(50%-10px)] lg:flex-[0_0_calc(33.333%-14px)] 4xl:flex-[0_0_calc(25%-18px)] min-w-0 pl-5"
                 >
                   <StoryCard story={story} />
                 </div>

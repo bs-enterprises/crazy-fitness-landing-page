@@ -39,21 +39,21 @@ function StatCard({ stat, delay }: { stat: (typeof stats)[0]; delay: number }) {
       initial={{ opacity: 0, y: 30 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay }}
-      className="glass-card p-4 sm:p-5 rounded-2xl flex items-center gap-4 min-w-[150px] animate-float"
+      className="glass-card p-4 sm:p-5 4xl:p-8 rounded-2xl flex items-center gap-4 4xl:gap-8 min-w-[150px] 4xl:min-w-[250px] animate-float"
       style={{ animationDelay: `${delay}s` }}
     >
-      <div className="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center shrink-0">
-        <Icon className={`w-5 h-5 ${stat.color}`} />
+      <div className="w-10 h-10 4xl:w-16 4xl:h-16 rounded-xl bg-white/[0.06] flex items-center justify-center shrink-0">
+        <Icon className={`w-5 h-5 4xl:w-8 4xl:h-8 ${stat.color}`} />
       </div>
       <div>
-        <div className={`text-2xl font-black ${stat.color}`}>
+        <div className={`text-2xl 4xl:text-4xl font-black ${stat.color}`}>
           {inView ? (
             <CountUp end={stat.value} duration={2.5} suffix={stat.suffix} />
           ) : (
             <span>0{stat.suffix}</span>
           )}
         </div>
-        <div className="text-xs text-gray-500 font-medium">{stat.label}</div>
+        <div className="text-xs 4xl:text-base text-gray-500 font-medium">{stat.label}</div>
       </div>
     </motion.div>
   );
@@ -119,7 +119,7 @@ export default function HeroSection() {
       {/* Main content */}
       <motion.div
         style={{ opacity }}
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-20 w-full"
+        className="relative z-10 container-custom pt-32 pb-24 lg:pt-48 lg:pb-32 w-full"
       >
         {/* Location pill */}
         <motion.div
@@ -132,9 +132,9 @@ export default function HeroSection() {
             href="https://maps.app.goo.gl/FkjsPNRmsssUK2Go6"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 bg-white/[0.06] backdrop-blur-sm border border-white/[0.1] rounded-full px-4 py-2 text-sm text-gray-300 hover:text-white hover:border-gym-red-600/30 transition-all duration-200"
+            className="flex items-center gap-2 bg-white/[0.06] backdrop-blur-sm border border-white/[0.1] rounded-full px-4 py-2 4xl:px-8 4xl:py-4 text-sm 4xl:text-xl text-gray-300 hover:text-white hover:border-gym-red-600/30 transition-all duration-200"
           >
-            <MapPin className="w-3.5 h-3.5 text-gym-red-500" />
+            <MapPin className="w-3.5 h-3.5 4xl:w-5 4xl:h-5 text-gym-red-500" />
             Gachibowli, Hyderabad · Kondapur
             <span className="flex items-center gap-1 text-gym-gold-400 ml-1">
               <Star className="w-3 h-3 fill-gym-gold-400" />
@@ -195,9 +195,9 @@ export default function HeroSection() {
             href={GYM_WHATSAPP}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 h-16 px-10 rounded-2xl bg-gym-red-600 hover:bg-gym-red-700 text-white font-black text-lg shadow-[0_0_40px_rgba(220,38,38,0.4)] hover:shadow-[0_0_60px_rgba(220,38,38,0.6)] transition-all duration-300 hover:scale-105 active:scale-95"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 h-16 4xl:h-24 px-10 4xl:px-16 rounded-2xl bg-gym-red-600 hover:bg-gym-red-700 text-white font-black text-lg 4xl:text-2xl shadow-[0_0_40px_rgba(220,38,38,0.4)] hover:shadow-[0_0_60px_rgba(220,38,38,0.6)] transition-all duration-300 hover:scale-105 active:scale-95"
           >
-            <Zap className="w-5 h-5" />
+            <Zap className="w-5 h-5 4xl:w-7 4xl:h-7" />
             Join Now — Free Trial
           </a>
 
@@ -206,9 +206,9 @@ export default function HeroSection() {
             variant="outline"
             size="xl"
             onClick={() => handleScroll("programs")}
-            className="w-full sm:w-auto gap-3 font-bold text-lg border-white/20 hover:border-white/40"
+            className="w-full sm:w-auto gap-3 font-bold text-lg 4xl:text-2xl 4xl:h-24 4xl:px-16 border-white/20 hover:border-white/40"
           >
-            <Play className="w-5 h-5" />
+            <Play className="w-5 h-5 4xl:w-7 4xl:h-7" />
             Explore Programs
           </Button>
 
@@ -217,9 +217,9 @@ export default function HeroSection() {
             href={GYM_WHATSAPP}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 h-16 px-10 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 hover:border-white/20 text-white font-semibold text-lg transition-all duration-300 hover:scale-105 active:scale-95"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 h-16 4xl:h-24 px-10 4xl:px-16 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/10 hover:border-white/20 text-white font-semibold text-lg 4xl:text-2xl transition-all duration-300 hover:scale-105 active:scale-95"
           >
-            <MessageCircle className="w-5 h-5" />
+            <MessageCircle className="w-5 h-5 4xl:w-7 4xl:h-7" />
             Contact Gym
           </a>
         </motion.div>
@@ -229,7 +229,7 @@ export default function HeroSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 1.1 }}
-          className="flex flex-wrap items-center justify-center gap-4"
+          className="flex flex-wrap items-center justify-center gap-4 lg:gap-6 3xl:gap-8 4xl:gap-10"
         >
           {stats.map((stat, i) => (
             <StatCard key={stat.label} stat={stat} delay={1.2 + i * 0.1} />

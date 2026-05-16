@@ -201,7 +201,7 @@ export default function ProgramsSection() {
         </motion.div>
 
         {/* Programs grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 4xl:grid-cols-5 gap-5 3xl:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 4xl:grid-cols-5 gap-5 lg:gap-6 4xl:gap-10">
           {programs.map((program, i) => {
             const Icon = program.icon;
             return (
@@ -214,7 +214,7 @@ export default function ProgramsSection() {
                 className="group relative"
               >
                 <div
-                  className={`relative h-full bg-gradient-to-br ${program.color} backdrop-blur-sm border ${program.border} rounded-2xl p-6 transition-all duration-400 overflow-hidden cursor-pointer`}
+                  className={`relative h-full bg-gradient-to-br ${program.color} backdrop-blur-sm border ${program.border} rounded-2xl p-6 4xl:p-10 transition-all duration-400 overflow-hidden cursor-pointer`}
                   style={{
                     boxShadow: `0 0 0 rgba(0,0,0,0)`,
                   }}
@@ -237,16 +237,15 @@ export default function ProgramsSection() {
                     </div>
                   )}
 
-                  {/* Icon */}
                   <div
-                    className={`w-12 h-12 rounded-xl ${program.iconBg} flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300`}
+                    className={`w-12 h-12 3xl:w-16 3xl:h-16 4xl:w-20 4xl:h-20 rounded-xl ${program.iconBg} flex items-center justify-center mb-4 3xl:mb-6 4xl:mb-8 group-hover:scale-110 transition-transform duration-300`}
                   >
-                    <Icon className={`w-6 h-6 ${program.iconColor}`} />
+                    <Icon className={`w-6 h-6 3xl:w-8 3xl:h-8 4xl:w-10 4xl:h-10 ${program.iconColor}`} />
                   </div>
 
                   {/* Content */}
-                  <h3 className="text-white font-bold text-lg mb-2">{program.title}</h3>
-                  <p className="text-gray-500 text-sm leading-relaxed mb-5">
+                  <h3 className="text-white font-bold text-lg 3xl:text-xl 4xl:text-2xl mb-2 3xl:mb-3 4xl:mb-4">{program.title}</h3>
+                  <p className="text-gray-500 text-sm 3xl:text-base 4xl:text-lg leading-relaxed mb-5 3xl:mb-6 4xl:mb-8">
                     {program.description}
                   </p>
 

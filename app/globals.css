@@ -21,6 +21,14 @@ html {
   scroll-padding-top: 80px;
 }
 
+@media (min-width: 1920px) {
+  html { font-size: 18px; }
+}
+
+@media (min-width: 2560px) {
+  html { font-size: 22px; }
+}
+
 body {
   color: #ffffff;
   background: #080808;
@@ -142,6 +150,10 @@ body {
     padding-right: 1rem;
     max-width: 100%;
   }
+
+  .gap-responsive {
+    @apply gap-6 md:gap-8 lg:gap-10 3xl:gap-12 4xl:gap-16;
+  }
 }
 
 /* Container responsive breakpoints — outside @layer so media
@@ -153,22 +165,22 @@ body {
   .container-custom { padding-left: 2rem; padding-right: 2rem; max-width: 1280px; }
 }
 @media (min-width: 1280px) {  /* xl */
-  .container-custom { padding-left: 2.5rem; padding-right: 2.5rem; max-width: 1280px; }
+  .container-custom { padding-left: 2.5rem; padding-right: 2.5rem; max-width: 1360px; }
 }
 @media (min-width: 1536px) {  /* 2xl */
-  .container-custom { padding-left: 2.5rem; padding-right: 2.5rem; max-width: 1440px; }
+  .container-custom { padding-left: 2.5rem; padding-right: 2.5rem; max-width: 1500px; }
 }
 @media (min-width: 1920px) {  /* 3xl */
-  .container-custom { padding-left: 3rem;   padding-right: 3rem;   max-width: 1700px; }
-  .section-padding  { padding-top: 8rem; padding-bottom: 8rem; }
-  .section-title    { font-size: 4.5rem; } /* ~text-7xl */
-  .section-label    { font-size: 0.875rem; }
+  .container-custom { padding-left: 3.5rem;   padding-right: 3.5rem;   max-width: 1850px; }
+  .section-padding  { padding-top: 9rem; padding-bottom: 9rem; }
+  .section-title    { font-size: 5rem; } /* ~text-7xl+ */
+  .section-label    { font-size: 1rem; }
 }
 @media (min-width: 2560px) {  /* 4xl */
-  .container-custom { padding-left: 4rem;   padding-right: 4rem;   max-width: 2200px; }
-  .section-padding  { padding-top: 10rem; padding-bottom: 10rem; }
-  .section-title    { font-size: 5.5rem; } /* ~text-8xl */
-  .section-label    { font-size: 1rem; letter-spacing: 0.4em; }
+  .container-custom { padding-left: 8rem;   padding-right: 8rem;   max-width: 2400px; }
+  .section-padding  { padding-top: 16rem; padding-bottom: 16rem; }
+  .section-title    { font-size: 8rem; }
+  .section-label    { font-size: 1.25rem; letter-spacing: 0.5em; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
