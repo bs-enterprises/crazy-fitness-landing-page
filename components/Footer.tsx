@@ -146,28 +146,6 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Newsletter */}
-        <div className="py-8 border-t border-white/[0.06]">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <h4 className="text-white font-bold mb-1">Stay in the loop</h4>
-              <p className="text-gray-500 text-sm">
-                Get workout tips, member stories and exclusive offers.
-              </p>
-            </div>
-            <div className="flex gap-2 w-full md:w-auto">
-              <input
-                type="email"
-                placeholder="Enter your email"
-                className="flex-1 md:w-72 h-11 bg-white/[0.04] border border-white/[0.08] rounded-xl px-4 text-sm text-white placeholder:text-gray-600 focus:outline-none focus:border-gym-red-500/50 transition-colors"
-              />
-              <button className="h-11 px-6 bg-gym-red-600 hover:bg-gym-red-700 text-white text-sm font-semibold rounded-xl transition-all duration-200 hover:shadow-[0_0_20px_rgba(220,38,38,0.3)] whitespace-nowrap">
-                Subscribe
-              </button>
-            </div>
-          </div>
-        </div>
-
         {/* Bottom bar */}
         <div className="py-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-gray-600 text-xs">

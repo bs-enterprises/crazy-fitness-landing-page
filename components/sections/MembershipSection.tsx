@@ -159,7 +159,7 @@ export default function MembershipSection() {
         </motion.div>
 
         {/* Plans grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-5 items-start">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 items-start">
           {plans.map((plan, i) => {
             const Icon = plan.icon;
             return (
@@ -180,42 +180,49 @@ export default function MembershipSection() {
                   <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-gym-red-600 via-gym-orange-500 to-gym-red-600" />
                 )}
 
-                <div className="p-6">
-                  {/* Plan header */}
-                  <div className="flex items-start justify-between mb-4">
-                    <div>
-                      {plan.badge && (
-                        <Badge
-                          variant={
-                            plan.highlighted ? "default" : plan.id === "yearly" ? "gold" : "secondary"
-                          }
-                          className="mb-2 text-xs"
-                        >
-                          {Icon && <Icon className="w-3 h-3 mr-1" />}
-                          {plan.badge}
-                        </Badge>
-                      )}
-                      <h3 className="text-white font-black text-xl">{plan.name}</h3>
-                    </div>
-                    {plan.savings && (
-                      <span className="text-xs text-green-400 bg-green-500/10 border border-green-500/20 rounded-lg px-2 py-1 text-right shrink-0">
-                        {plan.savings}
-                      </span>
+                <div className="p-5">
+                  {/* Plan header — stacked to avoid overflow in narrow columns */}
+                  <div className="mb-4">
+                    {/* Badge + savings on same row, wraps if needed */}
+                    {(plan.badge || plan.savings) && (
+                      <div className="flex flex-wrap items-center gap-1.5 mb-2.5">
+                        {plan.badge && (
+                          <Badge
+                            variant={
+                              plan.highlighted
+                                ? "default"
+                                : plan.id === "yearly"
+                                ? "gold"
+                                : "secondary"
+                            }
+                            className="text-[11px] whitespace-nowrap"
+                          >
+                            {Icon && <Icon className="w-3 h-3 mr-1 shrink-0" />}
+                            {plan.badge}
+                          </Badge>
+                        )}
+                        {plan.savings && (
+                          <span className="text-[11px] text-green-400 bg-green-500/10 border border-green-500/20 rounded-lg px-2 py-0.5 whitespace-nowrap">
+                            {plan.savings}
+                          </span>
+                        )}
+                      </div>
                     )}
+                    <h3 className="text-white font-black text-lg leading-tight">{plan.name}</h3>
                   </div>
 
                   {/* Price */}
-                  <div className="mb-4">
-                    <div className="flex items-end gap-1">
-                      <span className="text-gray-500 text-lg font-semibold">₹</span>
-                      <span className="text-4xl font-black text-white">
+                  <div className="mb-3">
+                    <div className="flex items-end gap-0.5">
+                      <span className="text-gray-500 text-base font-semibold">₹</span>
+                      <span className="text-3xl font-black text-white leading-none">
                         {plan.price.toLocaleString("en-IN")}
                       </span>
                     </div>
-                    <span className="text-gray-500 text-sm">{plan.period}</span>
+                    <span className="text-gray-500 text-xs">{plan.period}</span>
                   </div>
 
-                  <p className="text-gray-500 text-sm mb-5 leading-relaxed">{plan.description}</p>
+                  <p className="text-gray-500 text-xs mb-4 leading-relaxed">{plan.description}</p>
 
                   {/* CTA */}
                   <Button
