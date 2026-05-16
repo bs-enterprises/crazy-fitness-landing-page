@@ -195,7 +195,7 @@ export default function GallerySection() {
         </motion.div>
 
         {/* Masonry Gallery */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-4">
+        <div className="columns-1 sm:columns-2 lg:columns-3 3xl:columns-4 4xl:columns-5 gap-4 3xl:gap-5">
           {filtered.map((image, index) => (
             <motion.div
               key={image.id}

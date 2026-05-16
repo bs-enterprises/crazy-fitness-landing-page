@@ -201,7 +201,7 @@ export default function ProgramsSection() {
         </motion.div>
 
         {/* Programs grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 3xl:grid-cols-5 4xl:grid-cols-5 gap-5 3xl:gap-6">
           {programs.map((program, i) => {
             const Icon = program.icon;
             return (

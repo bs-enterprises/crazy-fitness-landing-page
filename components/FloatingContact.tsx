@@ -82,7 +82,7 @@ export default function FloatingContact() {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: 120, opacity: 0 }}
             transition={{ type: "spring", stiffness: 260, damping: 28 }}
-            className="hidden md:flex fixed right-0 top-1/2 -translate-y-1/2 z-50 flex-col gap-2 pr-0"
+            className="hidden md:flex fixed right-0 top-1/2 -translate-y-1/2 z-50 flex-col gap-2"
           >
             {buttons.map((btn, i) => {
               const Icon = btn.icon;

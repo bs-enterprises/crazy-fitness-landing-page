@@ -250,7 +250,7 @@ export default function AboutSection() {
         </div>
 
         {/* Feature cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 3xl:grid-cols-3 gap-5 3xl:gap-7">
           {features.map((f, i) => {
             const Icon = f.icon;
             return (

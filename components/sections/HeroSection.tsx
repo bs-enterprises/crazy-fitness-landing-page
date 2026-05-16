@@ -150,7 +150,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3, ease: "easeOut" }}
           >
-            <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black text-white leading-[0.9] tracking-tight mb-4">
+            <h1 className="text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl 3xl:text-[10rem] 4xl:text-[13rem] font-black text-white leading-[0.9] tracking-tight mb-4">
               TRANSFORM
               <br />
               <span className="bg-gradient-to-r from-gym-red-500 via-gym-orange-500 to-gym-gold-400 bg-clip-text text-transparent">
@@ -164,7 +164,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5, ease: "easeOut" }}
           >
-            <h2 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black text-white/90 leading-[0.9] tracking-tight">
+            <h2 className="text-3xl xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 3xl:text-[9rem] 4xl:text-[12rem] font-black text-white/90 leading-[0.9] tracking-tight">
               UNLOCK YOUR
               <br />
               <span className="text-white">POWER.</span>
@@ -177,7 +177,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.7 }}
-          className="text-center text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="text-center text-gray-400 text-base sm:text-lg md:text-xl 3xl:text-2xl 4xl:text-3xl max-w-2xl 3xl:max-w-4xl mx-auto mb-10 leading-relaxed"
         >
           Elite training, world-class equipment, certified trainers,
           <br className="hidden sm:block" /> and an unstoppable community.

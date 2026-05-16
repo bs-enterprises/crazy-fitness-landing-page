@@ -368,7 +368,7 @@ export default function TestimonialsSection() {
             <div className="h-[1px] flex-1 bg-white/[0.06]" />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 3xl:grid-cols-4 gap-4 3xl:gap-5">
             {googleReviews.map((review, i) => (
               <motion.div
                 key={review.id}

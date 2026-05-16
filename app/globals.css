@@ -4,28 +4,17 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Bebas+Neue&display=swap');
 
+/* ─── CSS custom properties ──────────────────────────────────── */
 :root {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 8, 8, 8;
-  --background-end-rgb: 8, 8, 8;
-
-  --primary: 220 38 38;
-  --primary-foreground: 255 255 255;
-
+  --font-inter: 'Inter', system-ui, sans-serif;
+  --font-bebas: 'Bebas Neue', Impact, sans-serif;
   --gym-red: #DC2626;
   --gym-orange: #F97316;
   --gym-gold: #F59E0B;
-  --gym-dark: #080808;
-
-  --font-inter: 'Inter', system-ui, sans-serif;
-  --font-bebas: 'Bebas Neue', Impact, sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
+/* ─── Resets ─────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; padding: 0; margin: 0; }
 
 html {
   scroll-behavior: smooth;
@@ -33,34 +22,20 @@ html {
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
+  color: #ffffff;
   background: #080808;
   font-family: var(--font-inter);
   overflow-x: hidden;
 }
 
-::selection {
-  background: rgba(220, 38, 38, 0.4);
-  color: white;
-}
+::selection { background: rgba(220, 38, 38, 0.4); color: white; }
 
-::-webkit-scrollbar {
-  width: 6px;
-}
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track  { background: #0F0F0F; }
+::-webkit-scrollbar-thumb  { background: #DC2626; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #EF4444; }
 
-::-webkit-scrollbar-track {
-  background: #0F0F0F;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #DC2626;
-  border-radius: 3px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #EF4444;
-}
-
+/* ─── Base typography ────────────────────────────────────────── */
 @layer base {
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-inter);
@@ -68,152 +43,190 @@ body {
   }
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   COMPONENT UTILITIES
+   ═══════════════════════════════════════════════════════════════ */
 @layer components {
+
+  /* Gradient text */
   .gym-gradient-text {
     @apply bg-gradient-to-r from-gym-red-500 via-gym-orange-500 to-gym-gold-500 bg-clip-text text-transparent;
   }
 
+  /* Glass cards */
   .glass-card {
     @apply bg-white/[0.03] backdrop-blur-sm border border-white/[0.08] rounded-2xl;
   }
-
   .glass-card-hover {
     @apply glass-card transition-all duration-300 hover:bg-white/[0.06] hover:border-gym-red-600/30;
   }
 
-  .red-glow {
-    box-shadow: 0 0 30px rgba(220, 38, 38, 0.25), 0 0 60px rgba(220, 38, 38, 0.1);
+  /* ── Glow utilities (referenced by multiple components) ────── */
+  .glow-primary-sm    { box-shadow: 0 0 15px rgba(220, 38, 38, 0.30); }
+  .glow-primary       { box-shadow: 0 0 25px rgba(220, 38, 38, 0.30); }
+  .glow-primary-md    { box-shadow: 0 0 35px rgba(220, 38, 38, 0.35); }
+  .glow-primary-lg    { box-shadow: 0 0 50px rgba(220, 38, 38, 0.40); }
+  .glow-primary-xl    { box-shadow: 0 0 80px rgba(220, 38, 38, 0.40); }
+  .glow-highlight-sm  { box-shadow: 0 0 15px rgba(245, 158, 11, 0.25); }
+  .glow-highlight     { box-shadow: 0 0 25px rgba(245, 158, 11, 0.25); }
+
+  .red-glow        { box-shadow: 0 0 30px rgba(220,38,38,0.25), 0 0 60px rgba(220,38,38,0.10); }
+  .red-glow-intense{ box-shadow: 0 0 40px rgba(220,38,38,0.40), 0 0 80px rgba(220,38,38,0.20); }
+
+  /* Plan highlight card shadow */
+  .plan-glow {
+    box-shadow: 0 0 50px rgba(220,38,38,0.20), 0 0 100px rgba(220,38,38,0.10);
   }
 
-  .red-glow-intense {
-    box-shadow: 0 0 40px rgba(220, 38, 38, 0.4), 0 0 80px rgba(220, 38, 38, 0.2);
+  /* Float widget */
+  .float-glow { box-shadow: 0 4px 22px rgba(220,38,38,0.45); }
+  .float-glow:hover { box-shadow: 0 4px 35px rgba(220,38,38,0.65); }
+
+  /* ── Section radial background glows ────────────────────────── */
+  .section-glow-center {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(220,38,38,0.05) 0%, transparent 65%);
+  }
+  .section-glow-top {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at top, rgba(220,38,38,0.06) 0%, transparent 60%);
+  }
+  .section-glow-top-right {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at top right, rgba(220,38,38,0.07) 0%, transparent 60%);
+  }
+  .section-glow-bottom {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at bottom, rgba(220,38,38,0.05) 0%, transparent 60%);
+  }
+  .section-glow-bottom-left {
+    position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse at bottom left, rgba(220,38,38,0.12) 0%, transparent 60%);
   }
 
-  .section-padding {
-    @apply py-20 lg:py-32;
-  }
-
-  .container-custom {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
-  }
-
+  /* ── Buttons ─────────────────────────────────────────────────── */
   .btn-primary {
     @apply bg-gym-red-600 hover:bg-gym-red-700 text-white font-bold py-3 px-8 rounded-xl
-           transition-all duration-300 hover:shadow-red-glow hover:scale-105 active:scale-95;
+           transition-all duration-300 hover:scale-105 active:scale-95;
+    box-shadow: 0 0 0 transparent;
   }
+  .btn-primary:hover { box-shadow: 0 0 25px rgba(220,38,38,0.40); }
 
   .btn-outline {
     @apply border border-gym-red-600/50 hover:border-gym-red-500 text-white font-semibold
            py-3 px-8 rounded-xl transition-all duration-300 hover:bg-gym-red-600/10;
   }
 
+  /* ── Section label ──────────────────────────────────────────── */
   .section-label {
     @apply text-gym-red-500 text-sm font-semibold tracking-[0.3em] uppercase;
   }
 
+  /* ── Section title — mobile-first, scales to 4K ────────────── */
   .section-title {
-    @apply text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight;
+    @apply text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white leading-tight;
+  }
+
+  /* ── Section padding — mobile-first, scales to 4K ──────────── */
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-28;
+  }
+
+  /* ── Responsive container — mobile-first → 4K ──────────────── */
+  /*    All sections use this class; fixing here fixes everywhere   */
+  .container-custom {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;        /* mobile */
+    padding-right: 1rem;
+    max-width: 100%;
   }
 }
 
+/* Container responsive breakpoints — outside @layer so media
+   queries can reliably override the @layer components definition  */
+@media (min-width: 640px) {   /* sm */
+  .container-custom { padding-left: 1.5rem; padding-right: 1.5rem; }
+}
+@media (min-width: 1024px) {  /* lg */
+  .container-custom { padding-left: 2rem; padding-right: 2rem; max-width: 1280px; }
+}
+@media (min-width: 1280px) {  /* xl */
+  .container-custom { padding-left: 2.5rem; padding-right: 2.5rem; max-width: 1280px; }
+}
+@media (min-width: 1536px) {  /* 2xl */
+  .container-custom { padding-left: 2.5rem; padding-right: 2.5rem; max-width: 1440px; }
+}
+@media (min-width: 1920px) {  /* 3xl */
+  .container-custom { padding-left: 3rem;   padding-right: 3rem;   max-width: 1700px; }
+  .section-padding  { padding-top: 8rem; padding-bottom: 8rem; }
+  .section-title    { font-size: 4.5rem; } /* ~text-7xl */
+  .section-label    { font-size: 0.875rem; }
+}
+@media (min-width: 2560px) {  /* 4xl */
+  .container-custom { padding-left: 4rem;   padding-right: 4rem;   max-width: 2200px; }
+  .section-padding  { padding-top: 10rem; padding-bottom: 10rem; }
+  .section-title    { font-size: 5.5rem; } /* ~text-8xl */
+  .section-label    { font-size: 1rem; letter-spacing: 0.4em; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MASONRY — scales to 4K
+   ═══════════════════════════════════════════════════════════════ */
+.masonry-grid { column-count: 1; column-gap: 1rem; }
+@media (min-width: 640px)  { .masonry-grid { column-count: 2; } }
+@media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+@media (min-width: 1920px) { .masonry-grid { column-count: 4; column-gap: 1.25rem; } }
+@media (min-width: 2560px) { .masonry-grid { column-count: 5; column-gap: 1.5rem;  } }
+.masonry-item { break-inside: avoid; margin-bottom: 1rem; }
+
+/* ═══════════════════════════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════════════════════════ */
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .animate-float {
-    animation: float 6s ease-in-out infinite;
-  }
-
-  .animate-glow {
-    animation: glow 2s ease-in-out infinite alternate;
-  }
+  .text-balance  { text-wrap: balance; }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+  .animate-glow  { animation: glow  2s ease-in-out infinite alternate; }
 }
 
+/* ─── Keyframes ──────────────────────────────────────────────── */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-12px); }
+  50%       { transform: translateY(-12px); }
 }
-
 @keyframes glow {
-  0% { box-shadow: 0 0 20px rgba(220, 38, 38, 0.3); }
-  100% { box-shadow: 0 0 50px rgba(220, 38, 38, 0.7); }
+  0%   { box-shadow: 0 0 20px rgba(220,38,38,0.3); }
+  100% { box-shadow: 0 0 50px rgba(220,38,38,0.7); }
 }
-
 @keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes skeleton-loading {
+  0%   { background-position: -200px 0; }
+  100% { background-position: calc(200px + 100%) 0; }
 }
 
+/* ─── Misc helpers ───────────────────────────────────────────── */
 .shimmer {
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
   background-size: 200% 100%;
   animation: shimmer 3s infinite;
 }
 
-/* Noise texture overlay */
-.noise-overlay::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
-  opacity: 0.03;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Custom embed ratio */
-.aspect-video-custom {
-  position: relative;
-  padding-bottom: 56.25%;
-  height: 0;
-  overflow: hidden;
-}
-
-.aspect-video-custom iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-/* Masonry layout */
-.masonry-grid {
-  column-count: 1;
-  column-gap: 1rem;
-}
-
-@media (min-width: 640px) {
-  .masonry-grid { column-count: 2; }
-}
-
-@media (min-width: 1024px) {
-  .masonry-grid { column-count: 3; }
-}
-
-.masonry-item {
-  break-inside: avoid;
-  margin-bottom: 1rem;
-}
-
-/* Gradient borders */
-.gradient-border {
-  position: relative;
-  border-radius: 1rem;
-  background: linear-gradient(#1A1A1A, #1A1A1A) padding-box,
-              linear-gradient(135deg, #DC2626, #F97316, #DC2626) border-box;
-  border: 1px solid transparent;
-}
-
-/* Loading skeleton */
-@keyframes skeleton-loading {
-  0% { background-position: -200px 0; }
-  100% { background-position: calc(200px + 100%) 0; }
-}
-
 .skeleton {
   background: linear-gradient(90deg, #1A1A1A 25%, #222 50%, #1A1A1A 75%);
   background-size: 200px 100%;
   animation: skeleton-loading 1.5s infinite;
+}
+
+.aspect-video-custom { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+.aspect-video-custom iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+.gradient-border {
+  border-radius: 1rem;
+  background: linear-gradient(#1A1A1A, #1A1A1A) padding-box,
+              linear-gradient(135deg, #DC2626, #F97316, #DC2626) border-box;
+  border: 1px solid transparent;
 }

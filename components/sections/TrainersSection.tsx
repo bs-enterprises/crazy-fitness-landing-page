@@ -118,7 +118,7 @@ export default function TrainersSection() {
         </motion.div>
 
         {/* Trainers grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 3xl:grid-cols-4 gap-5 3xl:gap-7">
           {trainers.map((trainer, i) => (
             <motion.div
               key={trainer.id}
